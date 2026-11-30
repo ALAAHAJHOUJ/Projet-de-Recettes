@@ -20,6 +20,8 @@ public class Websecurity {
     @Autowired
     private jwtRequestFilter Filter1;
 
+    @Autowired
+    private CustomAuthEntryPoint EntryPoint;
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
@@ -35,6 +37,10 @@ public class Websecurity {
                         .requestMatchers(HttpMethod.POST,"/inscription").permitAll()
                         .anyRequest().authenticated())
                 .addFilterBefore(Filter1, UsernamePasswordAuthenticationFilter.class);
+        http.exceptionHandling((valeur)->{
+            valeur.authenticationEntryPoint(EntryPoint);
+        });
+
         return http.build();
     }
 

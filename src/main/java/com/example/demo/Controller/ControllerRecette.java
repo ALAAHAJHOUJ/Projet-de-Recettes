@@ -158,6 +158,7 @@ public class ControllerRecette {
         String token=authService.authenticate(user.getUsername(),user.getPassword());
 
         return ResponseEntity.status(HttpStatus.OK).body(token);
+
     }
 
 
