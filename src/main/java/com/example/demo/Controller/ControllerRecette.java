@@ -171,6 +171,16 @@ public class ControllerRecette {
        return ResponseEntity.status(HttpStatus.OK).body("inscription avec succes");
     }
 
+    @PostMapping("/tester1112/")
+    public String Tester(){
+        return "hey";
+    }
+
+
+    @GetMapping("/tester1113/")
+    public String Tester11(){
+        return "hey";
+    }
 
 
 }
